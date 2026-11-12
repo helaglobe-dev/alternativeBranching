@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "maestri",
+    "folder": "default",
+    "title": "UCB Red Flags — Maestri",
+    "__subtitle": "Caso clinico decisionale",
+    "__description": "Antonello, 45 anni, anti-AChR positivo. Naviga le scelte terapeutiche per la Miastenia Gravis seguendo le linee guida più recenti.",
+    "cover": "/images/logo_resized_proportional.png",
+    "sponsor": "UCB",
+    "tag": "Neurologia",
+    "duration": "10–15 min",
+    "scenes": 19
+  },
+  {
+    "slug": "bello",
+    "folder": "default",
+    "title": "UCB Red Flags — Bello",
+    "__subtitle": "MG con timoma · Padova",
+    "__description": "Donna 46 anni, MG AChR+ con timoma. Dalla diagnosi alla timectomia fino alle terapie innovative: naviga le scelte terapeutiche in un caso complesso.",
+    "cover": "/images/logo_resized_proportional.png",
+    "sponsor": "UCB",
+    "tag": "Neurologia",
+    "duration": "15–20 min",
+    "scenes": 26
+  },
+  {
+    "slug": "biasini",
+    "folder": "default",
+    "title": "UCB Red Flags — Biasini",
+    "__subtitle": "MG a esordio bulbare · Messina",
+    "__description": "Silvano, 68 anni, presenta disartria e disfagia progressiva. Anti-AChR negativi all'ELISA: come arrivare alla diagnosi di Miastenia Gravis e impostare la terapia?",
+    "cover": "/images/logo_resized_proportional.png",
+    "sponsor": "UCB",
+    "tag": "Neurologia",
+    "duration": "10–15 min",
+    "scenes": 15
+  },
+  {
+    "slug": "vanoli",
+    "folder": "default",
+    "title": "UCB Red Flags — Vanoli",
+    "__subtitle": "MG sieronegativa · Diplopia e Ptosi",
+    "_description": "Giulia, 59 anni, diplopia binoculare e ptosi fissa OS con anamnesi tiroidea. Anticorpi negativi: come arrivare alla diagnosi e gestire la terapia?",
+    "cover": "/images/logo_resized_proportional.png",
+    "sponsor": "UCB",
+    "tag": "Neurologia",
+    "duration": "10–15 min",
+    "scenes": 14
+  }
+]

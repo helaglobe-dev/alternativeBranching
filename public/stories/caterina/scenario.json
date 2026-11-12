@@ -1,0 +1,325 @@
+{
+  "title": "Caterina — Carcinoma lobulare della mammella",
+  "subtitle": "Carcinoma lobulare invasivo luminale, early stage, BRCA2-mutato · Scenario Decisionale",
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "Presentazione del caso",
+      "image": "/images/scenes/caterina/presentazione.jpg",
+      "imageAlt": "Ambulatorio di senologia: Caterina e la specialista",
+      "text": "**Luglio 2025**, ambulatorio di senologia.\n\n**Caterina**, 43 anni, impiegata in una casa editrice. Convive con Paolo, 46 anni, agente di commercio. Ama il cinema e la letteratura; pratica yoga e pilates. Non fuma e non beve alcolici.\n\nHa avuto un aborto spontaneo a 37 anni e una gravidanza a termine, esitata in parto eutocico, a 39 anni.",
+      "choices": [
+        { "text": "Continua →", "next": "anamnesi" }
+      ]
+    },
+    {
+      "id": "anamnesi",
+      "type": "info",
+      "title": "1B — L'anamnesi",
+      "image": "/images/scenes/caterina/presentazione.jpg",
+      "imageAlt": "La specialista raccoglie l'anamnesi",
+      "text": "Regolarmente mestruata. Ha assunto **estro-progestinici orali** a scopo contraccettivo dai 19 ai 27 anni; in seguito **IUD** fino ai 35 anni.\n\n**Familiarità:**\n• Nonna paterna con neoplasia ginecologica non meglio precisata a 67 anni\n• Sorella con melanoma a 36 anni\n\n**Comorbidità:**\n• Incidente stradale a 18 anni con frattura di femore e bacino trattata chirurgicamente\n• **Rettocolite ulcerosa (RCU)** dall'età di 28 anni, attualmente in remissione, trattata al bisogno con mesalazina e steroidi topici",
+      "choices": [
+        { "text": "Continua →", "next": "sospetto" }
+      ]
+    },
+    {
+      "id": "sospetto",
+      "type": "info",
+      "title": "1C — Il sospetto",
+      "image": "/images/scenes/caterina/ecografia.jpg",
+      "imageAlt": "Ecografia mammaria",
+      "badge": "🔍 Imaging",
+      "badgeColor": "info",
+      "text": "Caterina accompagna la sorella a fare dei controlli di screening e decide di sottoporsi anche lei a un'ecografia mammaria di controllo.\n\n**Esame obiettivo:** mammelle di medio volume. A sinistra, appena apprezzabile in sede profonda, al QSE e in sede retroareolare, una zona di addensamento parenchimale di circa 2 cm a margini sfumati. Cavi ascellari indenni.\n\n**Ecografia:** a destra nessuna lesione sospetta. A sinistra, nel QSE, a circa 1 cm dal complesso areola-capezzolo, formazione solida ipoecogena a margini irregolari e sfumati, con distorsione dell'architettura circostante, di **19 × 14 × 12 mm**, vascolarizzata al color-doppler. Nello stesso quadrante, a circa 2 cm, una seconda formazione di **9 × 7 mm** con caratteristiche sospette analoghe. Nessuna adenopatia ascellare patologica.\n\n**Mammografia** (stesso giorno): a sinistra, nel QSE, distorsione architetturale con tenue addensamento asimmetrico a margini irregolari e spiculati, di circa **18 mm**, meglio visibile in tomosintesi. Nessuna microcalcificazione sospetta.",
+      "stats": [
+        { "label": "Ecografia", "value": "BI-RADS 5", "color": "danger" },
+        { "label": "Mammografia", "value": "BI-RADS 4C", "color": "warning" }
+      ],
+      "choices": [
+        { "text": "Continua →", "next": "biopsia" }
+      ]
+    },
+    {
+      "id": "biopsia",
+      "type": "info",
+      "title": "1D — La biopsia",
+      "image": "/images/scenes/caterina/biopsia.jpg",
+      "imageAlt": "Biopsia ecoguidata",
+      "badge": "🔬 Istologia",
+      "badgeColor": "info",
+      "text": "Il giorno successivo Caterina torna in ospedale per la **biopsia ecoguidata** dei due noduli. Entrambi risultano **carcinoma lobulare invasivo**.",
+      "table": {
+        "headers": ["Nodulo", "G (nucleare)", "ER", "PgR", "HER2", "Ki67"],
+        "rows": [
+          ["Maggiore", "G3", "85%", "40%", "1+", "20%"],
+          ["Minore", "G2", "90%", "80%", "0", "15%"]
+        ]
+      },
+      "choices": [
+        { "text": "Continua →", "next": "stadiazione" }
+      ]
+    },
+    {
+      "id": "stadiazione",
+      "type": "info",
+      "title": "1E — La risonanza e la stadiazione",
+      "image": "/images/scenes/caterina/risonanza.jpg",
+      "imageAlt": "Risonanza magnetica mammaria",
+      "badge": "🧲 RM mammaria",
+      "badgeColor": "info",
+      "text": "Vista l'istologia lobulare, Caterina esegue una **RM mammaria bilaterale** con mezzo di contrasto.\n\n• A destra nessuna area di enhancement sospetto\n• A sinistra, nel QSE, formazione irregolare a margini spiculati di circa **21 × 17 × 15 mm**, con enhancement disomogeneo e restrizione della diffusività\n• Nello stesso settore due ulteriori noduli di **11 e 8 mm**, verosimili localizzazioni satelliti\n• Area di **enhancement non-mass** a distribuzione segmentaria, dal QSE alla regione retroareolare superiore: estensione complessiva **60 × 50 mm**\n• Cavi ascellari indenni\n\nLa **stadiazione di minima** (ecografia dell'addome e RX torace) è negativa.",
+      "stats": [
+        { "label": "Estensione RM", "value": "60 × 50 mm", "color": "warning" },
+        { "label": "Ascella", "value": "cN0", "color": "success" },
+        { "label": "Stadiazione", "value": "Negativa", "color": "success" }
+      ],
+      "choices": [
+        { "text": "Valuta il caso →", "next": "snodo-1" }
+      ]
+    },
+    {
+      "id": "snodo-1",
+      "type": "decision",
+      "title": "Snodo 1 — Che programma proponi?",
+      "image": "/images/scenes/caterina/riflette.jpg",
+      "imageAlt": "La specialista valuta gli esami",
+      "text": "**Luglio 2025.** Carcinoma lobulare invasivo multifocale della mammella sinistra, luminale (ER positivo, HER2 1+ e 0), estensione radiologica di **60 × 50 mm**, cavi ascellari indenni, stadiazione di minima negativa.\n\nChe programma proponi?",
+      "choices": [
+        { "id": "c1", "text": "Chirurgia upfront (mastectomia sinistra con protesi e biopsia del linfonodo sentinella)", "next": "s1-1", "tag": "1" },
+        { "id": "c2", "text": "Test BRCA1/2 prima di scegliere la terapia", "next": "s1-2", "tag": "2" },
+        { "id": "c3", "text": "Chemioterapia neoadiuvante", "next": "s1-3", "tag": "3" }
+      ]
+    },
+    {
+      "id": "s1-1",
+      "type": "info",
+      "title": "1.1 — Chirurgia upfront",
+      "image": "/images/scenes/caterina/chirurgia.jpg",
+      "imageAlt": "Caterina in reparto dopo l'intervento",
+      "badge": "⚠️ BRCA2 a posteriori",
+      "badgeColor": "warning",
+      "text": "Caterina si sottopone a **mastectomia sinistra** con posizionamento di protesi e biopsia del linfonodo sentinella.\n\n**Esame istologico definitivo:** carcinoma lobulare invasivo multifocale (3 foci), nodulo maggiore di **24 mm**, G3 (Elston-Ellis, score 8), TILs 10%. Assente l'invasione angiolinfatica, presente l'infiltrazione perineurale. **Margine chirurgico superficiale infiltrato**; cute e complesso areola-capezzolo indenni; restante parenchima sede di neoplasia lobulare diffusa. Primo linfonodo sentinella indenne, secondo sede di **micrometastasi di 1,5 mm**.\n\nDopo l'intervento arriva l'esito del test multigenico: **variante patogenica germinale di BRCA2**.\n\nIl dato genetico arriva a chirurgia già eseguita: un'eventuale mastectomia controlaterale riduttiva di rischio richiederebbe un **secondo intervento**.",
+      "stats": [
+        { "label": "pTNM", "value": "pT2(m) pN1mi", "color": "warning" },
+        { "label": "ER / PgR", "value": "80% / 30%", "color": "info" },
+        { "label": "HER2", "value": "1+", "color": "info" },
+        { "label": "Ki67", "value": "25%", "color": "warning" },
+        { "label": "BRCA2", "value": "Mutato", "color": "danger" }
+      ],
+      "choices": [
+        { "text": "Pianifica l'adiuvante →", "next": "snodo-2" }
+      ]
+    },
+    {
+      "id": "s1-2",
+      "type": "info",
+      "title": "1.2 — Test BRCA1/2 prima della scelta terapeutica",
+      "image": "/images/scenes/caterina/genetica.jpg",
+      "imageAlt": "La specialista comunica l'esito del test genetico",
+      "badge": "💡 Un solo tempo operatorio",
+      "badgeColor": "success",
+      "text": "Caterina si sottopone al test multigenico per la ricerca di varianti patogeniche nei geni di predisposizione. Esito: **variante patogenica germinale di BRCA2**.\n\nAlla luce del risultato decide di sottoporsi a **mastectomia bilaterale**: a destra nipple-sparing profilattica, a sinistra mastectomia con exeresi del linfonodo sentinella, con protesi bilaterali.\n\n**Esame istologico.** A sinistra quadro identico a 1.1: CLI multifocale (3 foci), nodulo maggiore di 24 mm, G3, **pT2(m) pN1mi** (1/2 linfonodi sentinella); ER 80%, PgR 30%, HER2 1+, Ki67 25%. A destra nulla di patologico.\n\n**Insegnamento:** conoscere lo stato BRCA prima dell'intervento permette di pianificare in un solo tempo operatorio anche la chirurgia riduttiva di rischio controlaterale.",
+      "choices": [
+        { "text": "Pianifica l'adiuvante →", "next": "snodo-2" }
+      ]
+    },
+    {
+      "id": "snodo-2",
+      "type": "decision",
+      "title": "Snodo 2 — Quale programma adiuvante?",
+      "image": "/images/scenes/caterina/riflette.jpg",
+      "imageAlt": "La specialista valuta il quadro definitivo",
+      "text": "**Quadro definitivo:** pT2(m) pN1mi, G3, ER positivo, HER2 negativo, Ki67 25%, margine superficiale infiltrato, BRCA2 germinale.\n\nIn una paziente in **premenopausa**, con istologia lobulare e N1 micrometastatico, la scelta è discussa. Quale programma adiuvante proponi?",
+      "choices": [
+        { "id": "c1", "text": "Chemioterapia adiuvante (EC ×4 → paclitaxel ×12) + exemestane + aLHRH + radioterapia per il margine infiltrato", "next": "s1-1-1", "tag": "1" },
+        { "id": "c2", "text": "Test genomico OncotypeDX per guidare la scelta", "next": "s1-1-2", "tag": "2" },
+        { "id": "c3", "text": "Exemestane + aLHRH + radioterapia per il margine infiltrato, senza chemioterapia", "next": "s1-1-3", "tag": "3" }
+      ]
+    },
+    {
+      "id": "s1-1-1",
+      "type": "info",
+      "title": "1.1.1 — Chemioterapia adiuvante",
+      "image": "/images/scenes/caterina/chemioterapia.jpg",
+      "imageAlt": "Caterina durante l'infusione di chemioterapia",
+      "badge": "💉 Chemio + ET + RT",
+      "badgeColor": "info",
+      "text": "Caterina esegue la chemioterapia adiuvante secondo schema **EC ×4 → paclitaxel ×12**, cui si associano l'endocrinoterapia con **exemestane + aLHRH** e la **radioterapia** sul margine infiltrato.\n\nCompleta la radioterapia.",
+      "choices": [
+        { "text": "Al termine della radioterapia →", "next": "snodo-3" }
+      ]
+    },
+    {
+      "id": "s1-1-2",
+      "type": "info",
+      "title": "1.1.2 — Test OncotypeDX",
+      "image": "/images/scenes/caterina/chemioterapia.jpg",
+      "imageAlt": "Caterina durante l'infusione di chemioterapia",
+      "badge": "⚠️ Scelta controversa",
+      "badgeColor": "warning",
+      "text": "Il test restituisce un **recurrence score di 28**.\n\nSi procede come in 1.1.1: chemioterapia adiuvante (**EC ×4 → paclitaxel ×12**), endocrinoterapia con **exemestane + aLHRH** e **radioterapia** sul margine infiltrato. Caterina completa la radioterapia.\n\nScelta controversa: paziente **pN1mi**, in **premenopausa**, con **istologia lobulare**.",
+      "stats": [
+        { "label": "OncotypeDX RS", "value": "28", "color": "warning" }
+      ],
+      "choices": [
+        { "text": "Al termine della radioterapia →", "next": "snodo-3" }
+      ]
+    },
+    {
+      "id": "s1-1-3",
+      "type": "info",
+      "title": "1.1.3 — Endocrinoterapia e radioterapia, senza chemioterapia",
+      "image": "/images/scenes/caterina/radioterapia.jpg",
+      "imageAlt": "Caterina in radioterapia",
+      "badge": "🌿 Minor carico terapeutico",
+      "badgeColor": "success",
+      "text": "Caterina inizia l'endocrinoterapia con **exemestane + aLHRH** e completa la **radioterapia** sul margine infiltrato.",
+      "choices": [
+        { "text": "Al termine della radioterapia →", "next": "snodo-3" }
+      ]
+    },
+    {
+      "id": "snodo-3",
+      "type": "decision",
+      "title": "Snodo 3 — Dopo la radioterapia",
+      "image": "/images/scenes/caterina/riflette.jpg",
+      "imageAlt": "La specialista valuta il proseguimento della terapia",
+      "text": "Caterina ha completato la radioterapia, con l'endocrinoterapia (exemestane + aLHRH) già avviata.\n\nCosa proponi al termine della radioterapia, **in aggiunta** all'endocrinoterapia?",
+      "choices": [
+        { "id": "c1", "text": "Ribociclib 400 mg, giorni 1-21, per 3 anni", "next": "s2-1", "tag": "1" },
+        { "id": "c2", "text": "Abemaciclib 150 mg due volte al giorno per 2 anni", "next": "s2-2", "tag": "2" },
+        { "id": "c3", "text": "Solo exemestane (+ aLHRH)", "next": "s2-3", "tag": "3" }
+      ]
+    },
+    {
+      "id": "s2-1",
+      "type": "info",
+      "title": "2.1 — Ribociclib",
+      "image": "/images/scenes/caterina/farmacista.jpg",
+      "imageAlt": "Il farmacista contatta la specialista",
+      "badge": "🚫 Off label",
+      "badgeColor": "danger",
+      "text": "Ti contatta il **farmacista**: la prescrizione non risulta in label in una paziente con **pN1mi**.\n\n**Insegnamento:** gli inibitori di CDK4/6 hanno indicazioni adiuvanti con criteri di eleggibilità distinti; la sola pN1mi non rientra in quella di ribociclib.",
+      "choices": [
+        { "text": "← Torna allo snodo 3 e riconsidera", "next": "snodo-3" }
+      ]
+    },
+    {
+      "id": "s2-2",
+      "type": "endpoint",
+      "title": "2.2 — Abemaciclib",
+      "image": "/images/scenes/caterina/tossicita.jpg",
+      "imageAlt": "Caterina riferisce gli effetti collaterali",
+      "badge": "⚠️ Appropriata, attenzione alla RCU",
+      "badgeColor": "warning",
+      "text": "Prescrizione appropriata, ma con attenzione alla **rettocolite ulcerosa**.\n\nCaterina inizia a dose piena e **riduce di un livello** per **diarrea G2 persistente** e **neutropenia**.",
+      "choices": [
+        { "text": "← Torna allo snodo 3", "next": "snodo-3" },
+        { "text": "Ricomincia dall'inizio", "next": "intro" }
+      ]
+    },
+    {
+      "id": "s2-3",
+      "type": "endpoint",
+      "title": "2.3 — Solo exemestane",
+      "image": "/images/scenes/caterina/paziente-bene.jpg",
+      "imageAlt": "Caterina a una visita di controllo",
+      "badge": "🌿 Minor carico terapeutico",
+      "badgeColor": "success",
+      "text": "Non poni indicazione ad abemaciclib, alla luce della nota **RCU** e delle evidenze preliminari che suggeriscono una **minore efficacia degli inibitori di CDK4/6 nelle pazienti BRCA-mutate**.\n\nCaterina prosegue l'endocrinoterapia con **exemestane + aLHRH**.",
+      "choices": [
+        { "text": "← Torna allo snodo 3", "next": "snodo-3" },
+        { "text": "Ricomincia dall'inizio", "next": "intro" }
+      ]
+    },
+    {
+      "id": "s1-3",
+      "type": "info",
+      "title": "1.3 — Chemioterapia neoadiuvante",
+      "image": "/images/scenes/caterina/chemioterapia.jpg",
+      "imageAlt": "Caterina durante l'infusione di chemioterapia",
+      "badge": "💉 Neoadiuvante",
+      "badgeColor": "info",
+      "text": "Caterina esegue la chemioterapia neoadiuvante secondo schema **EC ×4 → paclitaxel ×12**. Il trattamento è discretamente tollerato.\n\nDurante la chemioterapia arriva l'esito del test multigenico: **variante patogenica germinale di BRCA2**.\n\nAl termine del trattamento Caterina si sottopone a **mastectomia bilaterale**: a destra nipple-sparing profilattica, a sinistra con exeresi del linfonodo sentinella, con protesi bilaterali.",
+      "choices": [
+        { "text": "Vedi l'esame istologico →", "next": "s1-3-istologico" }
+      ]
+    },
+    {
+      "id": "s1-3-istologico",
+      "type": "info",
+      "title": "1.3 — Esame istologico dopo neoadiuvante",
+      "image": "/images/scenes/caterina/chirurgia.jpg",
+      "imageAlt": "Caterina in reparto dopo l'intervento",
+      "badge": "🔬 RCB II",
+      "badgeColor": "warning",
+      "text": "**A sinistra:** carcinoma lobulare invasivo multifocale (3 foci), nodulo maggiore di **19 mm**, G2 (Elston-Ellis, score 7), TILs 5%. Assenti l'invasione angiolinfatica e l'infiltrazione perineurale. **Margine chirurgico superficiale infiltrato**; cute e complesso areola-capezzolo indenni; restante parenchima sede di neoplasia lobulare diffusa. Primo linfonodo sentinella indenne, secondo sede di **micrometastasi di 0,5 mm**.\n\n**A destra:** nulla di patologico.",
+      "stats": [
+        { "label": "ypTNM", "value": "ypT1c ypN1mi", "color": "warning" },
+        { "label": "RCB", "value": "II", "color": "warning" },
+        { "label": "ER / PgR", "value": "80% / 0%", "color": "info" },
+        { "label": "HER2", "value": "1+", "color": "info" },
+        { "label": "Ki67", "value": "3%", "color": "success" }
+      ],
+      "choices": [
+        { "text": "Valuta l'adiuvante →", "next": "snodo-4" }
+      ]
+    },
+    {
+      "id": "snodo-4",
+      "type": "decision",
+      "title": "Snodo 4 — Cosa proponi in adiuvante?",
+      "image": "/images/scenes/caterina/riflette.jpg",
+      "imageAlt": "La specialista valuta il quadro post-chirurgico",
+      "text": "**Quadro post-chirurgico dopo neoadiuvante:** ypT1c ypN1mi, RCB II, margine superficiale infiltrato, BRCA2 germinale.\n\nCosa proponi in setting adiuvante?",
+      "choices": [
+        { "id": "c1", "text": "Radioterapia per il margine infiltrato + exemestane + aLHRH", "next": "s1-3-1", "tag": "1" },
+        { "id": "c2", "text": "Radioterapia + exemestane + aLHRH + olaparib al termine della radioterapia", "next": "s1-3-2", "tag": "2" },
+        { "id": "c3", "text": "Radioterapia + exemestane + aLHRH + abemaciclib al termine della radioterapia", "next": "s1-3-3", "tag": "3" }
+      ]
+    },
+    {
+      "id": "s1-3-1",
+      "type": "endpoint",
+      "title": "1.3.1 — Radioterapia + exemestane + aLHRH",
+      "image": "/images/scenes/caterina/paziente-bene.jpg",
+      "imageAlt": "Caterina a una visita di controllo",
+      "badge": "🌿 Minor carico terapeutico",
+      "badgeColor": "success",
+      "text": "Caterina completa la **radioterapia** sul margine infiltrato e prosegue l'endocrinoterapia con **exemestane + aLHRH**.",
+      "choices": [
+        { "text": "← Torna allo snodo 4", "next": "snodo-4" },
+        { "text": "Ricomincia dall'inizio", "next": "intro" }
+      ]
+    },
+    {
+      "id": "s1-3-2",
+      "type": "info",
+      "title": "1.3.2 — Aggiunta di olaparib",
+      "image": "/images/scenes/caterina/farmacista.jpg",
+      "imageAlt": "Il farmacista contatta la specialista",
+      "badge": "🚫 Off label",
+      "badgeColor": "danger",
+      "text": "L'olaparib è **off label**: il **farmacista** ti contatta per segnalare l'errore di prescrizione.\n\nPer questa paziente non risultano soddisfatti i criteri di rischio su cui si fonda l'indicazione.",
+      "choices": [
+        { "text": "← Torna allo snodo 4 e riconsidera", "next": "snodo-4" }
+      ]
+    },
+    {
+      "id": "s1-3-3",
+      "type": "endpoint",
+      "title": "1.3.3 — Aggiunta di abemaciclib",
+      "image": "/images/scenes/caterina/tossicita.jpg",
+      "imageAlt": "Caterina discute rischi e benefici con la specialista",
+      "badge": "⚖️ In label, valuta rischi/benefici",
+      "badgeColor": "warning",
+      "text": "L'abemaciclib è tecnicamente **in label**, considerando il **G3 nucleare alla biopsia** e la **pN1mi**.\n\nVanno valutati con attenzione rischi e benefici, in particolare alla luce della **rettocolite ulcerosa** (vedi percorso 2.2: diarrea G2 persistente e neutropenia, con riduzione di un livello di dose).",
+      "choices": [
+        { "text": "← Torna allo snodo 4", "next": "snodo-4" },
+        { "text": "Ricomincia dall'inizio", "next": "intro" }
+      ]
+    }
+  ]
+}

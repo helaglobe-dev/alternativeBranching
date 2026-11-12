@@ -1,46 +1,13 @@
 [
   {
-    "slug": "maestri",
-    "title": "UCB Red Flags — Spagni",
-    "__subtitle": "Caso clinico decisionale",
-    "__description": "Antonello, 45 anni, anti-AChR positivo. Naviga le scelte terapeutiche per la Miastenia Gravis seguendo le linee guida più recenti.",
-  "cover": "/images/logo_resized_proportional.png",
-    "sponsor": "UCB",
-    "tag": "Neurologia",
+    "slug": "caterina",
+    "folder": "martorana",
+    "title": "Caterina — Carcinoma lobulare della mammella",
+    "__subtitle": "CLI luminale early stage · BRCA2",
+    "__description": "Caterina, 43 anni, carcinoma lobulare invasivo multifocale della mammella sinistra, luminale. Dalla scelta chirurgica al test BRCA fino agli inibitori di CDK4/6 in adiuvante.",
+    "cover": "/images/scenes/caterina/presentazione.jpg",
+    "tag": "Oncologia",
     "duration": "10–15 min",
-    "scenes": 19
-  },
-  {
-    "slug": "bello",
-    "title": "UCB Red Flags — Codeluppi",
-    "__subtitle": "MG con timoma · Padova",
-    "__description": "Donna 46 anni, MG AChR+ con timoma. Dalla diagnosi alla timectomia fino alle terapie innovative: naviga le scelte terapeutiche in un caso complesso.",
-  "cover": "/images/logo_resized_proportional.png",
-    "sponsor": "UCB",
-    "tag": "Neurologia",
-    "duration": "15–20 min",
-    "scenes": 26
-  },
-  {
-  "slug": "biasini",
-  "title": "UCB Red Flags — Saccani",
-  "__subtitle": "MG a esordio bulbare · Messina",
-  "__description": "Silvano, 68 anni, presenta disartria e disfagia progressiva. Anti-AChR negativi all'ELISA: come arrivare alla diagnosi di Miastenia Gravis e impostare la terapia?",
-  "cover": "/images/logo_resized_proportional.png",
-  "sponsor": "UCB",
-  "tag": "Neurologia",
-  "duration": "10–15 min",
-  "scenes": 15
-},
-{
-  "slug": "vanoli",
-  "title": "UCB Red Flags — Rinaldi",
-  "__subtitle": "MG sieronegativa · Diplopia e Ptosi",
-  "_description": "Giulia, 59 anni, diplopia binoculare e ptosi fissa OS con anamnesi tiroidea. Anticorpi negativi: come arrivare alla diagnosi e gestire la terapia?",
-  "cover": "/images/logo_resized_proportional.png",
-  "sponsor": "UCB",
-  "tag": "Neurologia",
-  "duration": "10–15 min",
-  "scenes": 14
-}
+    "scenes": 22
+  }
 ]
