@@ -167,6 +167,7 @@ const sendReset = async () => {
           </div>
         )}
 
+        {!forgotMode && <>
         {/* Email */}
         <div>
           <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: '#4C7D93', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 5 }}>Email</label>
@@ -203,6 +204,7 @@ const sendReset = async () => {
           {mode === 'register' && <div style={{ fontSize: 11, color: '#9cb8c4', marginTop: 4 }}>Minimo 6 caratteri</div>}
         </div>
 
+        </>}
         {/* Privacy checkbox — solo in registrazione */}
         {mode === 'register' && (
           <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer', padding: '10px 12px', borderRadius: 10, background: privacyOk ? '#f0f8fb' : '#fafafa', border: `1.5px solid ${privacyOk ? '#c4e0e9' : '#e8e8e8'}`, transition: 'all .15s' }}>

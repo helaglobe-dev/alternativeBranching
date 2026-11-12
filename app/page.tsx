@@ -227,15 +227,17 @@ export default function Home() {
   const [fetchError, setFetchError] = useState(false)
   const [selected,   setSelected]   = useState<Story | null>(null)
   const [isAdmin,    setIsAdmin]    = useState(false)
+  const [isSuper,    setIsSuper]    = useState(false)
   const [checking,   setChecking]   = useState(true)
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data: { user } }) => {
       if (!user) { router.replace('/login'); return }
-      supabase.from('user_profiles').select('is_admin').eq('id', user.id).single()
+      supabase.from('user_profiles').select('is_admin, is_super_admin').eq('id', user.id).single()
         .then(async ({ data }) => {
           const admin = !!data?.is_admin
           setIsAdmin(admin)
+          setIsSuper(!!data?.is_super_admin)
 
           let allowedSlugs: string[] | null = null // null = nessuna restrizione (admin)
           if (!admin) {
@@ -286,6 +288,12 @@ export default function Home() {
             {isAdmin && <span style={{ fontSize: 11, fontWeight: 700, color: '#0e88a5', background: '#e8f4f8', padding: '2px 10px', borderRadius: 20, border: '1px solid #c4e0e9' }}>Admin</span>}
           </div>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+            {isSuper && (
+              <button onClick={() => router.push('/admin/utenti')}
+                style={{ fontSize: 12, color: '#4C7D93', background: '#f0f4f6', border: 'none', padding: '5px 12px', borderRadius: 8, cursor: 'pointer', fontWeight: 600 }}>
+                Persone e permessi →
+              </button>
+            )}
             {isAdmin && (
               <button onClick={() => router.push('/admin')}
                 style={{ fontSize: 12, color: '#4C7D93', background: '#f0f4f6', border: 'none', padding: '5px 12px', borderRadius: 8, cursor: 'pointer', fontWeight: 600 }}>

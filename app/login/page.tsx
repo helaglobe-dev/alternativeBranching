@@ -113,6 +113,7 @@ function LoginForm() {
       {/* Form */}
       <div style={{ padding: '28px 28px 24px' }}>
 
+        {!forgotMode && <>
         {/* Email */}
         <div style={{ marginBottom: 14 }}>
           <label style={{ display: 'block', fontSize: 11.5, fontWeight: 700, color: '#4C7D93', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 6 }}>Email</label>
@@ -160,6 +161,7 @@ function LoginForm() {
             </button>
           </div>
         </div>
+        </>}
 
         {/* Password dimenticata */}
         {!forgotMode && (
