@@ -19,6 +19,7 @@ function LoginForm() {
   const [forgotMode,  setForgotMode]  = useState(false)
   const [forgotSent,  setForgotSent]  = useState(false)
   const [forgotEmail, setForgotEmail] = useState('')
+  const [forgotCode,  setForgotCode]  = useState('')
 
   const supabase = createClient()
 
@@ -44,16 +45,30 @@ function LoginForm() {
     })
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Codice via email (come notuleOnline/Sfera, stesso progetto Supabase). Se il template
+  // contiene invece il link, atterra su /auth/callback e poi su /auth/reset-password.
   const sendReset = async () => {
     if (!forgotEmail.trim()) { setError('Inserisci la tua email.'); return }
     setLoading(true)
     setError('')
-    const { error: err } = await supabase.auth.resetPasswordForEmail(forgotEmail.trim(), {
-      redirectTo: `${window.location.origin}/auth/reset-password`,
+    const { error: err } = await supabase.auth.signInWithOtp({
+      email: forgotEmail.trim(),
+      options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/auth/callback?next=/auth/reset-password` },
     })
     setLoading(false)
-    if (err) setError("Email non trovata o errore nell'invio.")
+    // email sconosciuta → stessa risposta, per non rivelare quali account esistono
+    if (err && /rate limit|security purposes/i.test(err.message)) setError('Hai richiesto troppi codici: attendi un minuto e riprova.')
     else setForgotSent(true)
+  }
+
+  const verifyCode = async () => {
+    if (!forgotCode.trim()) { setError('Inserisci il codice.'); return }
+    setLoading(true)
+    setError('')
+    const { error: err } = await supabase.auth.verifyOtp({ email: forgotEmail.trim(), token: forgotCode.trim(), type: 'email' })
+    setLoading(false)
+    if (err) setError("Codice non valido o scaduto. Controlla l'email o richiedine uno nuovo.")
+    else router.replace('/auth/reset-password')
   }
 
   const handleSubmit = async () => {
@@ -91,7 +106,7 @@ function LoginForm() {
         <Image src="/images/logo2.png" alt="Logo" width={110} height={30} style={{ objectFit: 'contain', filter: 'brightness(0) invert(1)', opacity: 0.95 }} />
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.65)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>Helaglobe Learning Lab</div>
-          <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)' }}>Accesso riservato agli amministratori</div>
+          <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)' }}>Accesso riservato</div>
         </div>
       </div>
 
@@ -160,14 +175,31 @@ function LoginForm() {
         {forgotMode && (
           <div style={{ marginBottom: 16 }}>
             {forgotSent ? (
-              <div style={{ padding: '12px 14px', borderRadius: 10, background: '#f0fdf4', border: '1px solid #bbf7d0', fontSize: 13, color: '#15803d', lineHeight: 1.6 }}>
-                ✓ Email inviata a <strong>{forgotEmail}</strong>.<br />
-                Clicca il link nella mail per reimpostare la password.
-              </div>
+              <>
+                <div style={{ fontSize: 13, color: '#4C7D93', marginBottom: 10, lineHeight: 1.5 }}>
+                  Se <strong>{forgotEmail}</strong> ha un account, ti abbiamo inviato un codice: inseriscilo qui sotto.
+                </div>
+                <input inputMode="numeric" autoComplete="one-time-code" autoFocus value={forgotCode}
+                  onChange={e => { setForgotCode(e.target.value); setError('') }}
+                  placeholder="Codice"
+                  aria-label="Codice ricevuto via email"
+                  onKeyDown={async e => { if (e.key === 'Enter') await verifyCode() }}
+                  style={{ width: '100%', padding: '11px 13px', borderRadius: 10, fontSize: 16, letterSpacing: '0.3em', border: '1.5px solid #c4e0e9', outline: 'none', color: '#0c2a38', fontFamily: 'inherit', marginBottom: 10 }} />
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button onClick={() => { setForgotSent(false); setForgotCode(''); setError('') }}
+                    style={{ flex: 1, padding: '10px', borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: 'pointer', background: '#f0f4f6', color: '#4C7D93', border: 'none' }}>
+                    Nuovo codice
+                  </button>
+                  <button onClick={verifyCode} disabled={loading}
+                    style={{ flex: 2, padding: '10px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: loading ? 'default' : 'pointer', background: loading ? '#9cb8c4' : '#0e88a5', color: 'white', border: 'none' }}>
+                    {loading ? 'Verifica…' : 'Verifica codice →'}
+                  </button>
+                </div>
+              </>
             ) : (
               <>
                 <div style={{ fontSize: 13, color: '#4C7D93', marginBottom: 10, lineHeight: 1.5 }}>
-                  Inserisci la tua email. Ti mandiamo un link per reimpostare la password.
+                  Inserisci la tua email: ti mandiamo un codice per impostare una nuova password. Vale anche per il primo accesso.
                 </div>
                 <input type="email" value={forgotEmail}
                   onChange={e => { setForgotEmail(e.target.value); setError('') }}
@@ -189,7 +221,7 @@ function LoginForm() {
                     onMouseEnter={e => { if (!loading) e.currentTarget.style.background = '#0c6d82' }}
                     onMouseLeave={e => { if (!loading) e.currentTarget.style.background = '#0e88a5' }}>
                     {loading && <div style={{ width: 14, height: 14, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'white', borderRadius: '50%', animation: 'spin .6s linear infinite' }} />}
-                    {loading ? 'Invio…' : 'Invia link →'}
+                    {loading ? 'Invio…' : 'Invia codice →'}
                   </button>
                 </div>
               </>
@@ -218,7 +250,7 @@ function LoginForm() {
 
         {!forgotMode && (
           <p style={{ marginTop: 18, fontSize: 12, color: '#9cb8c4', textAlign: 'center', lineHeight: 1.5 }}>
-            Accesso riservato agli amministratori.<br />
+            Accesso riservato.<br />
             Per richiedere l&apos;accesso contatta l&apos;amministratore.
           </p>
         )}

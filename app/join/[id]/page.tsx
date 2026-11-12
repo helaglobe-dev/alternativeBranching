@@ -30,6 +30,7 @@ const [alreadyParticipated, setAlreadyParticipated] = useState<boolean | null>(n
  const [forgotMode,  setForgotMode]  = useState(false)
   const [forgotSent,  setForgotSent]  = useState(false)
   const [forgotEmail, setForgotEmail] = useState('')
+  const [forgotCode,  setForgotCode]  = useState('')
   // Se già loggato, vai direttamente alla vote page
   useEffect(() => {
     supabase.auth.getUser().then(({ data: { user } }) => {
@@ -50,12 +51,23 @@ const sendReset = async () => {
     if (!forgotEmail.trim()) { setError('Inserisci la tua email.'); return }
     setLoading(true)
     setError('')
-    const { error: err } = await supabase.auth.resetPasswordForEmail(forgotEmail.trim(), {
-      redirectTo: `${window.location.origin}/auth/reset-password`,
+    const back = `/auth/reset-password?next=${encodeURIComponent(window.location.pathname)}`
+    const { error: err } = await supabase.auth.signInWithOtp({
+      email: forgotEmail.trim(),
+      options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(back)}` },
     })
     setLoading(false)
-    if (err) setError("Errore nell'invio. Verifica l'email e riprova.")
+    if (err && /rate limit|security purposes/i.test(err.message)) setError('Hai richiesto troppi codici: attendi un minuto e riprova.')
     else setForgotSent(true)
+  }
+  const verifyCode = async () => {
+    if (!forgotCode.trim()) { setError('Inserisci il codice.'); return }
+    setLoading(true)
+    setError('')
+    const { error: err } = await supabase.auth.verifyOtp({ email: forgotEmail.trim(), token: forgotCode.trim(), type: 'email' })
+    setLoading(false)
+    if (err) setError("Codice non valido o scaduto. Controlla l'email o richiedine uno nuovo.")
+    else router.replace(`/auth/reset-password?next=${encodeURIComponent(window.location.pathname)}`)
   }
   const handleSubmit = async () => {
     setError('')
@@ -254,14 +266,30 @@ const sendReset = async () => {
         {forgotMode && (
           <div>
             {forgotSent ? (
-              <div style={{ padding: '12px 14px', borderRadius: 10, background: '#f0fdf4', border: '1px solid #bbf7d0', fontSize: 13, color: '#15803d', lineHeight: 1.5 }}>
-                ✓ Email inviata a <strong>{forgotEmail}</strong>.<br />
-                Controlla la casella e segui il link.
-              </div>
+              <>
+                <div style={{ fontSize: 13, color: '#4C7D93', marginBottom: 10, lineHeight: 1.5 }}>
+                  Se <strong>{forgotEmail}</strong> ha un account, ti abbiamo inviato un codice: inseriscilo qui sotto.
+                </div>
+                <input inputMode="numeric" autoComplete="one-time-code" autoFocus value={forgotCode}
+                  onChange={e => { setForgotCode(e.target.value); setError('') }}
+                  placeholder="Codice" aria-label="Codice ricevuto via email"
+                  onKeyDown={async e => { if (e.key === 'Enter') await verifyCode() }}
+                  style={{ width: '100%', padding: '11px 13px', borderRadius: 10, fontSize: 16, letterSpacing: '0.3em', border: '1.5px solid #c4e0e9', outline: 'none', color: '#0c2a38', fontFamily: 'inherit', marginBottom: 10 }} />
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button onClick={() => { setForgotSent(false); setForgotCode(''); setError('') }}
+                    style={{ flex: 1, padding: '10px', borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: 'pointer', background: '#f0f4f6', color: '#4C7D93', border: 'none' }}>
+                    Nuovo codice
+                  </button>
+                  <button onClick={verifyCode} disabled={loading}
+                    style={{ flex: 2, padding: '10px', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: loading ? 'default' : 'pointer', background: loading ? '#9cb8c4' : '#0e88a5', color: 'white', border: 'none' }}>
+                    {loading ? 'Verifica…' : 'Verifica codice →'}
+                  </button>
+                </div>
+              </>
             ) : (
               <>
                 <div style={{ fontSize: 13, color: '#4C7D93', marginBottom: 10, lineHeight: 1.5 }}>
-                  Inserisci la tua email. Ti mandiamo un link per reimpostare la password.
+                  Inserisci la tua email: ti mandiamo un codice per impostare una nuova password.
                 </div>
                 <input type="email" value={forgotEmail}
                   onChange={e => { setForgotEmail(e.target.value); setError('') }}
@@ -283,7 +311,7 @@ const sendReset = async () => {
                     onMouseEnter={e => { if (!loading) e.currentTarget.style.background = '#0c6d82' }}
                     onMouseLeave={e => { if (!loading) e.currentTarget.style.background = '#0e88a5' }}>
                     {loading && <div style={{ width: 14, height: 14, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'white', borderRadius: '50%', animation: 'spin .6s linear infinite' }} />}
-                    {loading ? 'Invio…' : 'Invia link →'}
+                    {loading ? 'Invio…' : 'Invia codice →'}
                   </button>
                 </div>
               </>

@@ -39,7 +39,9 @@ export default function ResetPasswordPage() {
     if (updateError) { setError(updateError.message); return }
     await supabase.auth.signOut()
     setSuccess(true)
-    setTimeout(() => router.replace('/login'), 3000)
+    // ritorno opzionale (es. /join/<id> per i partecipanti); solo percorsi interni
+    const next = new URLSearchParams(window.location.search).get('next')
+    setTimeout(() => router.replace(next?.startsWith('/') && !next.startsWith('//') ? next : '/login'), 3000)
   }
 
   return (

@@ -220,3 +220,70 @@ on conflict (id) do nothing;
 -- Personalizzare con le email reali prima di eseguire:
 -- update user_profiles set is_admin = true
 -- where id = (select id from auth.users where email = 'admin@esempio.it');
+
+-- ── 9. PERMESSI: STORY ACCESS E SUPER ADMIN ─────────────────────────────────
+-- Ruoli:
+--   super admin  user_profiles.is_super_admin: gestisce le persone (/admin/utenti)
+--   admin        user_profiles.is_admin: vede tutte le storie e gestisce le sessioni live
+--   referente    righe in story_access: vede e gioca solo le storie assegnate
+-- story_access e user_profiles si modificano solo lato server (service role,
+-- /admin/utenti): nessuna policy di scrittura per gli utenti.
+-- Idempotente: si può rieseguire.
+
+alter table user_profiles add column if not exists is_super_admin boolean default false;
+
+create table if not exists story_access (
+  email      text not null,
+  story_slug text not null,
+  created_at timestamptz default now(),
+  primary key (email, story_slug)
+);
+
+alter table story_access enable row level security;
+
+drop policy if exists "utente legge i propri accessi storia" on story_access;
+create policy "utente legge i propri accessi storia"
+  on story_access for select to authenticated
+  using (email = auth.jwt()->>'email');
+
+drop policy if exists "admin gestisce accessi storia" on story_access;
+
+-- Le sessioni live e il reset voti restano solo agli admin
+-- (annulla l'estensione a story_access di una versione precedente).
+drop policy if exists "admin o accesso storia gestisce sessioni live" on live_sessions;
+drop policy if exists "admin gestisce sessioni live" on live_sessions;
+create policy "admin gestisce sessioni live"
+  on live_sessions for all to authenticated
+  using (exists (select 1 from user_profiles where id = auth.uid() and is_admin = true))
+  with check (exists (select 1 from user_profiles where id = auth.uid() and is_admin = true));
+
+drop policy if exists "admin o accesso storia cancella voti" on live_votes;
+drop policy if exists "admin cancella voti" on live_votes;
+create policy "admin cancella voti"
+  on live_votes for delete to authenticated
+  using (exists (select 1 from user_profiles where id = auth.uid() and is_admin = true));
+
+-- Elenco per /admin/utenti: admin + chi ha storie assegnate (anche senza account).
+-- Solo service role: il controllo super admin lo fa il server prima di chiamarla.
+create or replace function persone_con_accesso()
+returns table (user_id uuid, email text, nome text, ultimo_accesso timestamptz,
+               is_admin boolean, is_super_admin boolean, storie text[])
+language sql stable security definer set search_path = public as $$
+  with e as (
+    select lower(u.email) as email from user_profiles p join auth.users u on u.id = p.id where p.is_admin
+    union
+    select lower(email) from story_access
+  )
+  select u.id, e.email,
+         coalesce(u.raw_user_meta_data->>'full_name', u.raw_user_meta_data->>'name'),
+         u.last_sign_in_at,
+         coalesce(p.is_admin, false), coalesce(p.is_super_admin, false),
+         coalesce((select array_agg(sa.story_slug order by sa.story_slug)
+                   from story_access sa where lower(sa.email) = e.email), '{}')
+  from e
+  left join auth.users u on lower(u.email) = e.email
+  left join user_profiles p on p.id = u.id
+  order by 3 nulls last, 2;
+$$;
+revoke execute on function persone_con_accesso() from public, anon, authenticated;
+grant execute on function persone_con_accesso() to service_role;

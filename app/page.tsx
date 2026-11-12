@@ -233,16 +233,23 @@ export default function Home() {
     supabase.auth.getUser().then(({ data: { user } }) => {
       if (!user) { router.replace('/login'); return }
       supabase.from('user_profiles').select('is_admin').eq('id', user.id).single()
-        .then(({ data }) => {
+        .then(async ({ data }) => {
           const admin = !!data?.is_admin
           setIsAdmin(admin)
+
+          let allowedSlugs: string[] | null = null // null = nessuna restrizione (admin)
+          if (!admin) {
+            const { data: access } = await supabase
+              .from('story_access').select('story_slug').eq('email', user.email)
+            allowedSlugs = (access ?? []).map(a => a.story_slug)
+            // Nessuna storia associata: pagina di attesa (comportamento invariato)
+            if (allowedSlugs.length === 0) { router.replace('/waiting'); return }
+          }
+
           setChecking(false)
-          // Utenti non admin: redirect alla pagina di attesa
-          if (!admin) { router.replace('/waiting'); return }
-          // Solo admin caricano le storie
           fetch('/stories.json')
             .then(r => { if (!r.ok) throw new Error(); return r.json() })
-            .then(setStories)
+            .then((all: Story[]) => setStories(allowedSlugs ? all.filter(s => allowedSlugs!.includes(s.slug)) : all))
             .catch(() => { setFetchError(true); setStories([]) })
         })
     })
@@ -276,13 +283,15 @@ export default function Home() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <Image src="/images/logo2.png" alt="Logo" width={100} height={28} style={{ objectFit: 'contain', height: 28, width: 'auto' }} />
             <span style={{ fontSize: 14, fontWeight: 600, color: '#0e88a5' }}>Clinical Scenarios</span>
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#0e88a5', background: '#e8f4f8', padding: '2px 10px', borderRadius: 20, border: '1px solid #c4e0e9' }}>Admin</span>
+            {isAdmin && <span style={{ fontSize: 11, fontWeight: 700, color: '#0e88a5', background: '#e8f4f8', padding: '2px 10px', borderRadius: 20, border: '1px solid #c4e0e9' }}>Admin</span>}
           </div>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-            <button onClick={() => router.push('/admin')}
-              style={{ fontSize: 12, color: '#4C7D93', background: '#f0f4f6', border: 'none', padding: '5px 12px', borderRadius: 8, cursor: 'pointer', fontWeight: 600 }}>
-              Sessioni →
-            </button>
+            {isAdmin && (
+              <button onClick={() => router.push('/admin')}
+                style={{ fontSize: 12, color: '#4C7D93', background: '#f0f4f6', border: 'none', padding: '5px 12px', borderRadius: 8, cursor: 'pointer', fontWeight: 600 }}>
+                Sessioni →
+              </button>
+            )}
             <button onClick={logout}
               style={{ fontSize: 12, color: '#9cb8c4', background: 'none', border: 'none', cursor: 'pointer' }}
               onMouseEnter={e => { e.currentTarget.style.color = '#dc2626' }}

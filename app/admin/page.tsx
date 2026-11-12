@@ -100,6 +100,7 @@ export default function AdminPage() {
             <span style={{ fontSize: 13, fontWeight: 700, color: '#0e88a5', background: '#e8f4f8', padding: '3px 10px', borderRadius: 20 }}>Admin</span>
           </div>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+            {isSuperAdmin && <button onClick={() => router.push('/admin/utenti')} style={{ fontSize: 12, color: '#4C7D93', background: '#f0f4f6', border: 'none', padding: '5px 12px', borderRadius: 8, cursor: 'pointer', fontWeight: 600 }}>Persone e permessi →</button>}
             <button onClick={() => router.push('/')} style={{ fontSize: 12, color: '#9cb8c4', background: 'none', border: 'none', cursor: 'pointer' }}>← App</button>
             <button onClick={logout} style={{ fontSize: 12, color: '#dc2626', background: 'none', border: 'none', cursor: 'pointer' }}>Esci</button>
           </div>
